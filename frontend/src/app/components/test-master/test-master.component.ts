@@ -143,29 +143,14 @@ import { TestMaster } from '../../models/pathology.models';
     </div>
   `,
   styles: [`
-    .page-header {
-      margin-bottom: 20px;
-    }
-    .page-header h2 {
-      font-size: 1.8rem;
-      color: #1a5276;
-    }
-    .subtitle {
-      color: #7f8c8d;
-      margin-top: 4px;
-    }
     code {
-      background: #eaf4fb;
-      padding: 2px 8px;
+      background: #f1f5f9;
+      padding: 2px 6px;
       border-radius: 4px;
-      font-family: monospace;
-      color: #2980b9;
-    }
-    .count-label {
-      text-align: right;
-      color: #95a5a6;
-      font-size: 0.85rem;
-      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
     }
   `]
 })

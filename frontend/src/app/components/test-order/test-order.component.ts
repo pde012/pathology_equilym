@@ -73,12 +73,12 @@ import { TestOrder, TestMaster } from '../../models/pathology.models';
       <!-- Orders List -->
       <div class="card">
         <div class="card-title-row">
-          <span class="card-title">Orders List</span>
+          <span class="card-title" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">Orders List</span>
           <div class="toggle-buttons">
-            <button class="btn" [class.btn-primary]="viewMode === 'today'"
+            <button class="btn btn-sm" [class.btn-primary]="viewMode === 'today'"
                     [class.btn-secondary]="viewMode !== 'today'"
                     (click)="switchView('today')">Today</button>
-            <button class="btn" [class.btn-primary]="viewMode === 'all'"
+            <button class="btn btn-sm" [class.btn-primary]="viewMode === 'all'"
                     [class.btn-secondary]="viewMode !== 'all'"
                     (click)="switchView('all')">All Orders</button>
           </div>
@@ -131,22 +131,16 @@ import { TestOrder, TestMaster } from '../../models/pathology.models';
     </div>
   `,
   styles: [`
-    .page-header { margin-bottom: 20px; }
-    .page-header h2 { font-size: 1.8rem; color: #1a5276; }
-    .subtitle { color: #7f8c8d; margin-top: 4px; }
     .card-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
     }
-    .toggle-buttons { display: flex; gap: 8px; }
-    .count-label {
-      text-align: right;
-      color: #95a5a6;
-      font-size: 0.85rem;
-      margin-top: 10px;
-    }
+    .toggle-buttons { display: flex; gap: 6px; }
+    .btn-sm { padding: 5px 12px; font-size: 0.8125rem; }
   `]
 })
 export class TestOrderComponent implements OnInit {

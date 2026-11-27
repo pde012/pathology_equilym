@@ -7,32 +7,32 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
     <div class="app-wrapper">
-      <!-- Top Navbar -->
-      <nav class="navbar">
-        <div class="navbar-brand">
-          <span class="brand-text">Pathology Module</span>
+      <header class="navbar">
+        <div class="navbar-inner">
+          <div class="navbar-brand">
+            <span class="brand-mark"></span>
+            <span class="brand-text">Pathology LIMS</span>
+          </div>
+          <nav class="navbar-links">
+            <a routerLink="/test-master" routerLinkActive="active" class="nav-link">
+              Test Master
+            </a>
+            <a routerLink="/test-order" routerLinkActive="active" class="nav-link">
+              Test Orders
+            </a>
+            <a routerLink="/result-entry" routerLinkActive="active" class="nav-link">
+              Result Entry
+            </a>
+          </nav>
         </div>
-        <div class="navbar-links">
-          <a routerLink="/test-master" routerLinkActive="active" class="nav-link">
-            Test Master
-          </a>
-          <a routerLink="/test-order" routerLinkActive="active" class="nav-link">
-            Test Orders
-          </a>
-          <a routerLink="/result-entry" routerLinkActive="active" class="nav-link">
-            Result Entry
-          </a>
-        </div>
-      </nav>
+      </header>
 
-      <!-- Main Content -->
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>
 
-      <!-- Footer -->
       <footer class="footer">
-        <span>Pathology Mini-Module &copy; 2024 | Spring Boot + Angular + MySQL</span>
+        <span>Pathology Module &middot; Laboratory Information System</span>
       </footer>
     </div>
   `,
@@ -44,65 +44,80 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
     }
 
     .navbar {
-      background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
-      color: #fff;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
       position: sticky;
       top: 0;
       z-index: 100;
+    }
+
+    .navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .navbar-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.3rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.01em;
     }
 
-    .brand-icon { font-size: 1.5rem; }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #0f766e;
+      display: inline-block;
+    }
 
     .navbar-links {
       display: flex;
-      gap: 6px;
+      gap: 4px;
+      height: 100%;
     }
 
     .nav-link {
-      color: rgba(255,255,255,0.85);
+      color: #64748b;
       text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .nav-link:hover {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
+      color: #0f172a;
     }
 
     .nav-link.active {
-      background: rgba(255,255,255,0.25);
-      color: #fff;
+      color: #0f766e;
+      border-bottom-color: #0f766e;
+      font-weight: 600;
     }
 
     .main-content {
       flex: 1;
-      padding: 0;
     }
 
     .footer {
-      background: #2c3e50;
-      color: rgba(255,255,255,0.7);
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
       text-align: center;
-      padding: 12px;
-      font-size: 0.82rem;
+      padding: 14px 20px;
+      font-size: 0.8125rem;
     }
   `]
 })

@@ -108,14 +108,14 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
                   <td><strong>{{ r.orderNumber }}</strong></td>
                   <td>{{ r.patientName }}</td>
                   <td>{{ r.testName }}</td>
-                  <td><strong style="color: #27ae60;">{{ r.resultValue }}</strong></td>
+                  <td><strong style="color: #15803d;">{{ r.resultValue }}</strong></td>
                   <td>{{ r.technicianNotes || '—' }}</td>
                   <td>{{ r.enteredAt | date:'dd-MM-yyyy HH:mm' }}</td>
                   <td>
-                    <button class="btn btn-info" style="padding: 5px 12px; font-size:0.82rem"
+                    <button class="btn btn-info" style="padding: 4px 10px; font-size: 0.8125rem"
                             (click)="downloadPdf(r.orderId)" [disabled]="downloadingId === r.orderId">
                       <span *ngIf="downloadingId === r.orderId" class="spinner"></span>
-                      PDF
+                      Download PDF
                     </button>
                   </td>
                 </tr>
@@ -129,30 +129,29 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
     </div>
   `,
   styles: [`
-    .page-header { margin-bottom: 20px; }
-    .page-header h2 { font-size: 1.8rem; color: #1a5276; }
-    .subtitle { color: #7f8c8d; margin-top: 4px; }
     .order-info-box {
-      background: #eaf4fb;
-      border: 1px solid #aed6f1;
-      border-radius: 8px;
-      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px 16px;
       margin-bottom: 16px;
     }
-    .order-info-box h4 { color: #1a5276; margin-bottom: 10px; }
+    .order-info-box h4 {
+      color: #0f172a;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
     .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      font-size: 0.9rem;
+      gap: 6px 16px;
+      font-size: 0.875rem;
+      color: #334155;
     }
-    .info-label { font-weight: 700; color: #2c3e50; }
-    .count-label {
-      text-align: right;
-      color: #95a5a6;
-      font-size: 0.85rem;
-      margin-top: 10px;
-    }
+    .info-label { font-weight: 600; color: #0f172a; }
   `]
 })
 export class ResultEntryComponent implements OnInit {
