@@ -13,17 +13,17 @@ import { TestMaster } from '../../models/pathology.models';
 
       <!-- Page Header -->
       <div class="page-header">
-        <h2>📋 Test Master</h2>
+        <h2>Test Master</h2>
         <p class="subtitle">Manage pathology tests: add, search, and view all tests.</p>
       </div>
 
       <!-- Alert Messages -->
-      <div *ngIf="successMsg" class="alert alert-success">✅ {{ successMsg }}</div>
-      <div *ngIf="errorMsg" class="alert alert-error">❌ {{ errorMsg }}</div>
+      <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+      <div *ngIf="errorMsg" class="alert alert-error">{{ errorMsg }}</div>
 
       <!-- Add Test Form -->
       <div class="card">
-        <div class="card-title">➕ Add New Test</div>
+        <div class="card-title">Add New Test</div>
         <form #testForm="ngForm" (ngSubmit)="submitTest(testForm)">
           <div class="form-grid">
             <div class="form-group">
@@ -83,10 +83,10 @@ import { TestMaster } from '../../models/pathology.models';
           <div class="section-actions">
             <button type="submit" class="btn btn-primary" [disabled]="submitting">
               <span *ngIf="submitting" class="spinner"></span>
-              <span>{{ submitting ? 'Saving...' : '💾 Save Test' }}</span>
+              <span>{{ submitting ? 'Saving...' : 'Save Test' }}</span>
             </button>
             <button type="button" class="btn btn-secondary" (click)="resetForm(testForm)">
-              🔄 Reset
+              Reset
             </button>
           </div>
         </form>
@@ -94,12 +94,12 @@ import { TestMaster } from '../../models/pathology.models';
 
       <!-- Search + List -->
       <div class="card">
-        <div class="card-title">🔍 Test List</div>
+        <div class="card-title">Test List</div>
 
         <div class="search-bar">
           <input type="text" [(ngModel)]="searchQuery" placeholder="Search by test name..."
                  (input)="onSearch()">
-          <button class="btn btn-secondary" (click)="clearSearch()">✕ Clear</button>
+          <button class="btn btn-secondary" (click)="clearSearch()">Clear</button>
         </div>
 
         <div *ngIf="loading" class="empty-state">
@@ -109,7 +109,6 @@ import { TestMaster } from '../../models/pathology.models';
 
         <div *ngIf="!loading">
           <div *ngIf="tests.length === 0" class="empty-state">
-            <div class="icon">🧪</div>
             <p>No tests found. Add your first test above.</p>
           </div>
 

@@ -12,16 +12,16 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
     <div class="container">
 
       <div class="page-header">
-        <h2>🔬 Result Entry</h2>
+        <h2>Result Entry</h2>
         <p class="subtitle">Enter test results for completed orders and download reports.</p>
       </div>
 
-      <div *ngIf="successMsg" class="alert alert-success">✅ {{ successMsg }}</div>
-      <div *ngIf="errorMsg" class="alert alert-error">❌ {{ errorMsg }}</div>
+      <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+      <div *ngIf="errorMsg" class="alert alert-error">{{ errorMsg }}</div>
 
       <!-- Result Entry Form -->
       <div class="card">
-        <div class="card-title">📝 Enter Result</div>
+        <div class="card-title">Enter Result</div>
         <form #resultForm="ngForm" (ngSubmit)="submitResult(resultForm)">
 
           <div class="form-group">
@@ -40,7 +40,7 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
 
           <!-- Selected Order Info -->
           <div *ngIf="selectedOrder" class="order-info-box">
-            <h4>📋 Order Details</h4>
+            <h4>Order Details</h4>
             <div class="info-grid">
               <div><span class="info-label">Order No:</span> {{ selectedOrder.orderNumber }}</div>
               <div><span class="info-label">Patient:</span> {{ selectedOrder.patientName }}</div>
@@ -70,10 +70,10 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
           <div class="section-actions">
             <button type="submit" class="btn btn-success" [disabled]="submitting || !newResult.orderId">
               <span *ngIf="submitting" class="spinner"></span>
-              {{ submitting ? 'Saving...' : '✅ Mark as Completed' }}
+              {{ submitting ? 'Saving...' : 'Mark as Completed' }}
             </button>
             <button type="button" class="btn btn-secondary" (click)="resetForm(resultForm)">
-              🔄 Reset
+              Reset
             </button>
           </div>
         </form>
@@ -81,13 +81,12 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
 
       <!-- Completed Results -->
       <div class="card">
-        <div class="card-title">✅ Completed Results</div>
+        <div class="card-title">Completed Results</div>
 
         <div *ngIf="loadingResults" class="empty-state"><p>Loading results...</p></div>
 
         <div *ngIf="!loadingResults">
           <div *ngIf="completedResults.length === 0" class="empty-state">
-            <div class="icon">🔬</div>
             <p>No completed results yet.</p>
           </div>
 
@@ -116,7 +115,7 @@ import { TestResult, TestOrder } from '../../models/pathology.models';
                     <button class="btn btn-info" style="padding: 5px 12px; font-size:0.82rem"
                             (click)="downloadPdf(r.orderId)" [disabled]="downloadingId === r.orderId">
                       <span *ngIf="downloadingId === r.orderId" class="spinner"></span>
-                      📄 PDF
+                      PDF
                     </button>
                   </td>
                 </tr>
@@ -204,7 +203,7 @@ export class ResultEntryComponent implements OnInit {
     this.clearMessages();
     this.api.enterResult(this.newResult as TestResult).subscribe({
       next: (created) => {
-        this.successMsg = `Result entered for order ${created.orderNumber}. Status: Completed ✅`;
+        this.successMsg = `Result entered for order ${created.orderNumber}. Status: Completed`;
         this.newResult = {};
         this.selectedOrder = null;
         form.resetForm();

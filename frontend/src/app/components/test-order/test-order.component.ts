@@ -12,16 +12,16 @@ import { TestOrder, TestMaster } from '../../models/pathology.models';
     <div class="container">
 
       <div class="page-header">
-        <h2>🧾 Test Orders</h2>
+        <h2>Test Orders</h2>
         <p class="subtitle">Create lab test orders for patients and view today's orders.</p>
       </div>
 
-      <div *ngIf="successMsg" class="alert alert-success">✅ {{ successMsg }}</div>
-      <div *ngIf="errorMsg" class="alert alert-error">❌ {{ errorMsg }}</div>
+      <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+      <div *ngIf="errorMsg" class="alert alert-error">{{ errorMsg }}</div>
 
       <!-- Create Order Form -->
       <div class="card">
-        <div class="card-title">➕ New Test Order</div>
+        <div class="card-title">New Test Order</div>
         <form #orderForm="ngForm" (ngSubmit)="submitOrder(orderForm)">
           <div class="form-grid">
             <div class="form-group">
@@ -61,10 +61,10 @@ import { TestOrder, TestMaster } from '../../models/pathology.models';
           <div class="section-actions">
             <button type="submit" class="btn btn-primary" [disabled]="submitting">
               <span *ngIf="submitting" class="spinner"></span>
-              {{ submitting ? 'Creating...' : '📝 Create Order' }}
+              {{ submitting ? 'Creating...' : 'Create Order' }}
             </button>
             <button type="button" class="btn btn-secondary" (click)="resetForm(orderForm)">
-              🔄 Reset
+              Reset
             </button>
           </div>
         </form>
@@ -73,7 +73,7 @@ import { TestOrder, TestMaster } from '../../models/pathology.models';
       <!-- Orders List -->
       <div class="card">
         <div class="card-title-row">
-          <span class="card-title">📅 Orders List</span>
+          <span class="card-title">Orders List</span>
           <div class="toggle-buttons">
             <button class="btn" [class.btn-primary]="viewMode === 'today'"
                     [class.btn-secondary]="viewMode !== 'today'"
@@ -90,7 +90,6 @@ import { TestOrder, TestMaster } from '../../models/pathology.models';
 
         <div *ngIf="!loadingOrders">
           <div *ngIf="orders.length === 0" class="empty-state">
-            <div class="icon">📋</div>
             <p>No orders found for {{ viewMode === 'today' ? 'today' : 'all time' }}.</p>
           </div>
 

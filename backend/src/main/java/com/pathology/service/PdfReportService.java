@@ -1,6 +1,7 @@
 package com.pathology.service;
 
 import com.itextpdf.text.*;
+import com.itextpdf.text.pdf.draw.LineSeparator;
 import com.itextpdf.text.pdf.*;
 import com.pathology.dto.TestResultDTO;
 import com.pathology.entity.TestOrder;
@@ -12,11 +13,15 @@ import java.io.ByteArrayOutputStream;
 import java.time.format.DateTimeFormatter;
 
 @Service
-@RequiredArgsConstructor
 public class PdfReportService {
-
     private final TestResultService testResultService;
     private final TestOrderRepository testOrderRepository;
+
+    public PdfReportService(TestResultService testResultService,
+                        TestOrderRepository testOrderRepository) {
+    this.testResultService = testResultService;
+    this.testOrderRepository = testOrderRepository;
+}
 
     public byte[] generateReport(Long orderId) throws Exception {
         TestResultDTO result = testResultService.getResultByOrderId(orderId);
@@ -46,8 +51,8 @@ public class PdfReportService {
 
         // Divider
         LineSeparator ls = new LineSeparator();
-        ls.setLineColor(new BaseColor(0, 100, 200));
-        document.add(new Chunk(ls));
+ls.setLineColor(new BaseColor(0, 100, 200));
+document.add(new Chunk(ls));
         document.add(Chunk.NEWLINE);
 
         // Order Info Table

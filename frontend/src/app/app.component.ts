@@ -10,18 +10,17 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       <!-- Top Navbar -->
       <nav class="navbar">
         <div class="navbar-brand">
-          <span class="brand-icon">🧪</span>
           <span class="brand-text">Pathology Module</span>
         </div>
         <div class="navbar-links">
           <a routerLink="/test-master" routerLinkActive="active" class="nav-link">
-            📋 Test Master
+            Test Master
           </a>
           <a routerLink="/test-order" routerLinkActive="active" class="nav-link">
-            🧾 Test Orders
+            Test Orders
           </a>
           <a routerLink="/result-entry" routerLinkActive="active" class="nav-link">
-            🔬 Result Entry
+            Result Entry
           </a>
         </div>
       </nav>
